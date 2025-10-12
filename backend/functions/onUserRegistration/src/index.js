@@ -1,6 +1,8 @@
 /**
  * onUserRegistration Function
  * 
+ * VERSION: 2.0.0 - userId attribute removed
+ * 
  * Triggered by: users.*.create event from Appwrite Auth
  * Purpose: Initialize user profile after registration
  * 
@@ -12,6 +14,8 @@
  */
 
 const sdk = require('node-appwrite');
+
+const FUNCTION_VERSION = '2.0.0-no-userId';
 
 /**
  * Main function handler
@@ -28,6 +32,9 @@ module.exports = async ({ req, res, log, error }) => {
             eventData = req.body || {};
         }
 
+        log('='.repeat(60));
+        log(`🚀 FUNCTION VERSION: ${FUNCTION_VERSION}`);
+        log('='.repeat(60));
         log('Event received:', JSON.stringify(eventData));
 
         // Extract user ID from the event
