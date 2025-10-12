@@ -1,0 +1,173 @@
+/**
+ * onUserRegistration Function
+ * 
+ * Triggered by: users.*.create event from Appwrite Auth
+ * Purpose: Initialize user profile after registration
+ * 
+ * Operations:
+ * - Create extended profile document in users collection
+ * - Initialize default privacy settings and empty arrays
+ * - Award "New Member" badge
+ * - Send welcome notification
+ */
+
+const sdk = require('node-appwrite');
+
+/**
+ * Main function handler
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ */
+module.exports = async ({ req, res, log, error }) => {
+    try {
+        // Parse the event data
+        const eventData = JSON.parse(req.body || '{}');
+        log('Event received:', JSON.stringify(eventData));
+
+        // Extract user ID from the event
+        const userId = eventData.$id || eventData.userId;
+
+        if (!userId) {
+            error('No user ID found in event data');
+            return res.json({ success: false, error: 'No user ID provided' }, 400);
+        }
+
+        // Initialize Appwrite client
+        const client = new sdk.Client()
+            .setEndpoint(process.env.APPWRITE_ENDPOINT)
+            .setProject(process.env.APPWRITE_PROJECT_ID)
+            .setKey(process.env.APPWRITE_API_KEY);
+
+        const databases = new sdk.Databases(client);
+        const databaseId = process.env.APPWRITE_DATABASE_ID;
+
+        // Create extended profile document
+        const profileData = {
+            userId: userId,
+            bio: '',
+            dateOfBirth: '',
+            gender: '',
+            phoneNumber: eventData.phone || '',
+            profilePhotoId: '',
+            coverPhotoId: '',
+
+            // Verification
+            verificationLevel: 'email',
+            verificationBadges: [],
+            idDocumentIds: [],
+            socialProfiles: {},
+
+            // Preferences & Interests
+            interests: [],
+            travelStyle: [],
+            languages: [],
+
+            // Reputation
+            reliabilityScore: 100,
+            averageRating: 0,
+            totalReviews: 0,
+            conductBadges: {
+                friendly: 0,
+                organizer: 0,
+                adventurous: 0,
+                respectful: 0
+            },
+
+            // Statistics
+            tripsHosted: 0,
+            tripsJoined: 0,
+            tripsCompleted: 0,
+
+            // Privacy
+            privacySettings: {
+                profileVisibility: 'public',
+                showLocation: true,
+                showPastTrips: true
+            },
+
+            // Safety
+            trustedContacts: [],
+            emergencyContact: {},
+            blockedUsers: []
+        };
+
+        log('Creating user profile for user:', userId);
+
+        const profile = await databases.createDocument(
+            databaseId,
+            'users',
+            userId, // Use userId as document ID for easy reference
+            profileData
+        );
+
+        log('Profile created successfully:', profile.$id);
+
+        // Award "New Member" badge
+        const badgeData = {
+            userId: userId,
+            badgeType: 'new_member',
+            badgeName: 'New Member',
+            badgeDescription: 'Welcome to Tripship! Start your journey.',
+            badgeIconUrl: '/badges/new-member.png',
+            criteria: {},
+            earnedAt: new Date().toISOString()
+        };
+
+        log('Creating New Member badge');
+
+        const badge = await databases.createDocument(
+            databaseId,
+            'badges',
+            sdk.ID.unique(),
+            badgeData
+        );
+
+        log('Badge created successfully:', badge.$id);
+
+        // Send welcome notification
+        const notificationData = {
+            userId: userId,
+            type: 'system',
+            title: 'Welcome to Tripship! 🎉',
+            body: 'Your account has been created successfully. Complete your profile to start connecting with fellow travelers.',
+            relatedEntityType: 'user',
+            relatedEntityId: userId,
+            actionUrl: '/profile/edit',
+            actionData: {},
+            isRead: false,
+            priority: 'normal'
+        };
+
+        log('Creating welcome notification');
+
+        const notification = await databases.createDocument(
+            databaseId,
+            'notifications',
+            sdk.ID.unique(),
+            notificationData
+        );
+
+        log('Notification created successfully:', notification.$id);
+
+        // Return success response
+        return res.json({
+            success: true,
+            message: 'User profile initialized successfully',
+            data: {
+                profileId: profile.$id,
+                badgeId: badge.$id,
+                notificationId: notification.$id
+            }
+        });
+
+    } catch (err) {
+        error('Error in onUserRegistration:', err.message);
+        error('Stack trace:', err.stack);
+
+        return res.json({
+            success: false,
+            error: err.message,
+            details: err.response || err.stack
+        }, 500);
+    }
+};

@@ -1,0 +1,25 @@
+{
+  "name": "on-user-registration",
+  "version": "1.0.0",
+  "description": "Appwrite Function to initialize user profile after registration",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
+  },
+  "keywords": [
+    "appwrite",
+    "function",
+    "user",
+    "registration"
+  ],
+  "author": "Tripship Team",
+  "license": "MIT",
+  "dependencies": {
+    "node-appwrite": "^20.2.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "projectId": "",
+  "projectName": "Tripship",
+  "functions": [
+    {
+      "name": "onUserRegistration",
+      "runtime": "node-18.0",
+      "execute": [],
+      "events": ["users.*.create"],
+      "schedule": "",
+      "timeout": 15,
+      "enabled": true,
+      "logging": true,
+      "entrypoint": "src/index.js",
+      "commands": "npm install",
+      "path": "functions/onUserRegistration",
+      "environment": {
+        "APPWRITE_ENDPOINT": "",
+        "APPWRITE_PROJECT_ID": "",
+        "APPWRITE_API_KEY": "",
+        "APPWRITE_DATABASE_ID": ""
+      }
+    }
+  ]
+}
