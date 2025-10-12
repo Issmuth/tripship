@@ -20,8 +20,14 @@ const sdk = require('node-appwrite');
  */
 module.exports = async ({ req, res, log, error }) => {
     try {
-        // Parse the event data
-        const eventData = JSON.parse(req.body || '{}');
+        // Parse the event data - req.body can be string or object
+        let eventData;
+        if (typeof req.body === 'string') {
+            eventData = JSON.parse(req.body || '{}');
+        } else {
+            eventData = req.body || {};
+        }
+
         log('Event received:', JSON.stringify(eventData));
 
         // Extract user ID from the event

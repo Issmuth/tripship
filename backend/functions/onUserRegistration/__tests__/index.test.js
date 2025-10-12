@@ -429,4 +429,55 @@ describe('onUserRegistration Function', () => {
             );
         });
     });
+
+    describe('Request Body Format Handling', () => {
+        test('should handle req.body as object (not string)', async () => {
+            // Appwrite sometimes passes body as already-parsed object
+            mockReq.body = {
+                $id: 'test-user-id',
+                email: 'test@example.com',
+                phone: '+1234567890',
+            };
+
+            mockCreateDocument
+                .mockResolvedValueOnce({ $id: 'test-user-id' })
+                .mockResolvedValueOnce({ $id: 'badge-id' })
+                .mockResolvedValueOnce({ $id: 'notification-id' });
+
+            await handler({ req: mockReq, res: mockRes, log: mockLog, error: mockError });
+
+            expect(mockCreateDocument).toHaveBeenCalledWith(
+                'test-database-id',
+                'users',
+                'test-user-id',
+                expect.objectContaining({
+                    userId: 'test-user-id',
+                })
+            );
+        });
+
+        test('should handle req.body as string', async () => {
+            // This is the default format in tests
+            mockReq.body = JSON.stringify({
+                $id: 'test-user-id',
+                email: 'test@example.com',
+            });
+
+            mockCreateDocument
+                .mockResolvedValueOnce({ $id: 'test-user-id' })
+                .mockResolvedValueOnce({ $id: 'badge-id' })
+                .mockResolvedValueOnce({ $id: 'notification-id' });
+
+            await handler({ req: mockReq, res: mockRes, log: mockLog, error: mockError });
+
+            expect(mockCreateDocument).toHaveBeenCalledWith(
+                'test-database-id',
+                'users',
+                'test-user-id',
+                expect.objectContaining({
+                    userId: 'test-user-id',
+                })
+            );
+        });
+    });
 });
