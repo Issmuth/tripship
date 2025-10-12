@@ -49,8 +49,8 @@ module.exports = async ({ req, res, log, error }) => {
 
         // Create extended profile document
         // Note: Only include attributes that exist in the database schema
+        // The Auth user ID is stored in badges/notifications for reference
         const profileData = {
-            userId: userId,
             bio: '',
             dateOfBirth: '',
             gender: '',

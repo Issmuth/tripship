@@ -16,7 +16,6 @@ UPDATED TO USE CORRECT SCHEMA:
 - conductBadgeRespectful: 0
 
 ATTRIBUTES THAT ARE SET:
-- userId
 - bio
 - dateOfBirth
 - gender
@@ -41,5 +40,10 @@ ATTRIBUTES THAT ARE SET:
 - tripsCompleted: 0
 - trustedContacts: []
 - blockedUsers: []
+
+NOTE: userId attribute removed from schema
+- Auth user ID is stored in badges and notifications collections
+- Profile documents use Appwrite-generated document IDs
+- Can query Auth service for user info when needed
 
 All tests pass: 18/18 ✓

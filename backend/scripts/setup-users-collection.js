@@ -143,7 +143,7 @@ async function setupUsersCollection() {
 
     const attributes = [
         // String attributes
-        { type: 'string', key: 'userId', size: 255, required: true, array: false },
+        // Note: userId removed - Auth user ID is stored in badges/notifications, not in profile
         { type: 'string', key: 'bio', size: 1000, required: false, array: false },
         { type: 'string', key: 'dateOfBirth', size: 50, required: false, array: false },
         { type: 'string', key: 'gender', size: 50, required: false, array: false },
@@ -222,7 +222,7 @@ async function setupUsersCollection() {
     console.log('\n\nCreating indexes...\n');
 
     const indexes = [
-        { key: 'idx_userId', type: IndexType.Unique, attributes: ['userId'], orders: ['ASC'] },
+        // Note: idx_userId removed - no longer needed since userId attribute was removed
         { key: 'idx_verificationLevel', type: IndexType.Key, attributes: ['verificationLevel'], orders: ['ASC'] },
         { key: 'idx_interests', type: IndexType.Fulltext, attributes: ['interests'], orders: [] },
         { key: 'idx_reliabilityScore', type: IndexType.Key, attributes: ['reliabilityScore'], orders: ['DESC'] },

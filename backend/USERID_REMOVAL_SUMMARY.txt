@@ -1,0 +1,114 @@
+userId ATTRIBUTE REMOVAL SUMMARY
+=================================
+
+## Why Remove userId?
+
+The userId attribute was redundant because:
+1. Appwrite automatically assigns unique document IDs
+2. The Auth user ID is already stored in related collections (badges, notifications)
+3. Having it as an attribute added no value
+4. It caused confusion about document IDs vs attributes
+
+## Changes Made
+
+### 1. Function Updated
+File: backend/functions/onUserRegistration/src/index.js
+- Removed userId from profileData object
+- Profile documents now only contain actual profile information
+- Auth user ID is still passed to badges and notifications
+
+### 2. Tests Updated
+File: backend/functions/onUserRegistration/__tests__/index.test.js
+- Removed userId expectations from profile creation tests
+- All 18 tests still passing ✓
+
+### 3. Database Schema Updated
+- Removed userId attribute from users collection
+- Removed idx_userId unique index
+- Total attributes: 24 (was 25)
+
+### 4. Setup Script Updated
+File: backend/scripts/setup-users-collection.js
+- Removed userId attribute definition
+- Removed idx_userId index definition
+- Future setups won't create this attribute
+
+### 5. New Utility Script
+File: backend/scripts/remove-userId-attribute.js
+- Script to remove userId attribute from existing databases
+- Removes index first, then attribute
+- Can be run safely (handles already-deleted cases)
+
+## Current Schema
+
+The users collection now has 24 attributes:
+- bio, dateOfBirth, gender, phoneNumber
+- profilePhotoId, coverPhotoId
+- verificationLevel, verificationBadges, idDocumentIds
+- interests, travelStyle, languages
+- reliabilityScore, averageRating, totalReviews
+- tripsHosted, tripsJoined, tripsCompleted
+- conductBadgeFriendly, conductBadgeOrganizer, conductBadgeAdventurous, conductBadgeRespectful
+- trustedContacts, blockedUsers
+
+## How to Query Users
+
+### By Document ID (if you have it):
+```javascript
+const profile = await databases.getDocument(databaseId, 'users', documentId);
+```
+
+### By Auth User ID (when needed):
+```javascript
+// Option 1: Query from badges collection
+const badges = await databases.listDocuments(databaseId, 'badges', [
+    Query.equal('userId', authUserId)
+]);
+// Then get profile using badge's document reference
+
+// Option 2: Query from Auth service
+const user = await users.get(authUserId);
+// Then query profile by other attributes if needed
+
+// Option 3: Store document ID in Auth user's prefs
+await users.updatePrefs(authUserId, { profileDocId: documentId });
+```
+
+## Benefits
+
+1. ✅ Cleaner schema - no redundant data
+2. ✅ Less confusion - clear separation between document IDs and attributes
+3. ✅ Follows Appwrite best practices
+4. ✅ Easier to understand and maintain
+5. ✅ No breaking changes to function logic
+
+## Migration
+
+For existing databases:
+```bash
+node backend/scripts/remove-userId-attribute.js
+```
+
+This will:
+1. Delete the idx_userId index
+2. Delete the userId attribute
+3. Confirm successful removal
+
+## Testing
+
+All tests pass after removal:
+```bash
+cd backend/functions/onUserRegistration
+npm test
+# Result: 18/18 tests passing ✓
+```
+
+## Deployment
+
+After these changes:
+1. ✅ Update the function code (already done)
+2. ✅ Run removal script on database (already done)
+3. ✅ Redeploy the function to Appwrite Cloud
+4. ✅ Test with new user registration
+
+The function will now create profiles without the userId attribute.
