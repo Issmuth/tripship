@@ -98,6 +98,7 @@ module.exports = async ({ req, res, log, error }) => {
 
         log('Creating user profile for user:', userId);
 
+        // @ts-ignore - Using valid signature for node-appwrite v20.2.1
         const profile = await databases.createDocument(
             databaseId,
             'users',
@@ -120,6 +121,7 @@ module.exports = async ({ req, res, log, error }) => {
 
         log('Creating New Member badge');
 
+        // @ts-ignore - Using valid signature for node-appwrite v20.2.1
         const badge = await databases.createDocument(
             databaseId,
             'badges',
@@ -145,6 +147,7 @@ module.exports = async ({ req, res, log, error }) => {
 
         log('Creating welcome notification');
 
+        // @ts-ignore - Using valid signature for node-appwrite v20.2.1
         const notification = await databases.createDocument(
             databaseId,
             'notifications',
