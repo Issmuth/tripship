@@ -94,7 +94,7 @@ module.exports = async ({ req, res, log, error }) => {
         const profile = await databases.createDocument(
             databaseId,
             'users',
-            userId, // Use userId as document ID for easy reference
+            sdk.ID.unique(), // Generate unique document ID
             profileData
         );
 

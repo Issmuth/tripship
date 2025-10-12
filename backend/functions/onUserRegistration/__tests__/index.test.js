@@ -77,7 +77,7 @@ describe('onUserRegistration Function', () => {
             expect(mockCreateDocument).toHaveBeenCalledWith(
                 'test-database-id',
                 'users',
-                'test-user-id',
+                'mock-unique-id', // Document ID is generated, not userId
                 expect.objectContaining({
                     userId: 'test-user-id',
                     bio: '',
@@ -105,7 +105,7 @@ describe('onUserRegistration Function', () => {
             expect(mockCreateDocument).toHaveBeenCalledWith(
                 'test-database-id',
                 'users',
-                'test-user-id',
+                'mock-unique-id',
                 expect.objectContaining({
                     conductBadgeFriendly: 0,
                     conductBadgeOrganizer: 0,
@@ -292,7 +292,7 @@ describe('onUserRegistration Function', () => {
             expect(mockCreateDocument).toHaveBeenCalledWith(
                 'test-database-id',
                 'users',
-                'test-user-id',
+                'mock-unique-id',
                 expect.objectContaining({
                     phoneNumber: '+1234567890',
                 })
@@ -315,7 +315,7 @@ describe('onUserRegistration Function', () => {
             expect(mockCreateDocument).toHaveBeenCalledWith(
                 'test-database-id',
                 'users',
-                'test-user-id',
+                'mock-unique-id',
                 expect.objectContaining({
                     phoneNumber: '',
                 })
@@ -340,7 +340,7 @@ describe('onUserRegistration Function', () => {
             expect(mockCreateDocument).toHaveBeenCalledWith(
                 'test-database-id',
                 'users',
-                'alternative-user-id',
+                'mock-unique-id',
                 expect.objectContaining({
                     userId: 'alternative-user-id',
                 })
@@ -436,7 +436,7 @@ describe('onUserRegistration Function', () => {
             expect(mockCreateDocument).toHaveBeenCalledWith(
                 'test-database-id',
                 'users',
-                'test-user-id',
+                'mock-unique-id',
                 expect.objectContaining({
                     userId: 'test-user-id',
                 })
@@ -460,7 +460,7 @@ describe('onUserRegistration Function', () => {
             expect(mockCreateDocument).toHaveBeenCalledWith(
                 'test-database-id',
                 'users',
-                'test-user-id',
+                'mock-unique-id',
                 expect.objectContaining({
                     userId: 'test-user-id',
                 })
