@@ -98,32 +98,19 @@ describe('onUserRegistration Function', () => {
                 })
             );
 
-            // Verify privacy settings
-            expect(mockCreateDocument).toHaveBeenCalledWith(
-                'test-database-id',
-                'users',
-                'test-user-id',
-                expect.objectContaining({
-                    privacySettings: {
-                        profileVisibility: 'public',
-                        showLocation: true,
-                        showPastTrips: true,
-                    },
-                })
-            );
+            // Note: Privacy settings removed - not in database schema
+            // These would need to be added as separate attributes if needed
 
-            // Verify conduct badges initialization
+            // Verify conduct badges initialization (individual fields, not nested)
             expect(mockCreateDocument).toHaveBeenCalledWith(
                 'test-database-id',
                 'users',
                 'test-user-id',
                 expect.objectContaining({
-                    conductBadges: {
-                        friendly: 0,
-                        organizer: 0,
-                        adventurous: 0,
-                        respectful: 0,
-                    },
+                    conductBadgeFriendly: 0,
+                    conductBadgeOrganizer: 0,
+                    conductBadgeAdventurous: 0,
+                    conductBadgeRespectful: 0,
                 })
             );
         });
@@ -401,8 +388,8 @@ describe('onUserRegistration Function', () => {
                     languages: expect.any(Array),
                     reliabilityScore: expect.any(Number),
                     averageRating: expect.any(Number),
-                    privacySettings: expect.any(Object),
-                    emergencyContact: expect.any(Object),
+                    conductBadgeFriendly: expect.any(Number),
+                    conductBadgeOrganizer: expect.any(Number),
                 })
             );
         });

@@ -48,6 +48,7 @@ module.exports = async ({ req, res, log, error }) => {
         const databaseId = process.env.APPWRITE_DATABASE_ID;
 
         // Create extended profile document
+        // Note: Only include attributes that exist in the database schema
         const profileData = {
             userId: userId,
             bio: '',
@@ -61,7 +62,6 @@ module.exports = async ({ req, res, log, error }) => {
             verificationLevel: 'email',
             verificationBadges: [],
             idDocumentIds: [],
-            socialProfiles: {},
 
             // Preferences & Interests
             interests: [],
@@ -72,28 +72,20 @@ module.exports = async ({ req, res, log, error }) => {
             reliabilityScore: 100,
             averageRating: 0,
             totalReviews: 0,
-            conductBadges: {
-                friendly: 0,
-                organizer: 0,
-                adventurous: 0,
-                respectful: 0
-            },
+
+            // Conduct badges (stored as individual fields, not nested object)
+            conductBadgeFriendly: 0,
+            conductBadgeOrganizer: 0,
+            conductBadgeAdventurous: 0,
+            conductBadgeRespectful: 0,
 
             // Statistics
             tripsHosted: 0,
             tripsJoined: 0,
             tripsCompleted: 0,
 
-            // Privacy
-            privacySettings: {
-                profileVisibility: 'public',
-                showLocation: true,
-                showPastTrips: true
-            },
-
             // Safety
             trustedContacts: [],
-            emergencyContact: {},
             blockedUsers: []
         };
 
